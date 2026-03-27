@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T&ouml;r&ouml;k Beatrix Enik&#337; &ndash; Otthontanul&aacute;s szakért&#337;</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, 'Times New Roman', serif; background: #ede9e2; display: flex; justify-content: center; padding: 32px 16px; }
+.sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.b { width: 100%; max-width: 1100px; background: #F8F6F2; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 32px rgba(0,0,0,0.10); }
+
+/* NAV */
+.nav { background: #F8F6F2; border-bottom: 1px solid #e8e2d9; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 58px; }
+.nav-logo { font-size: 15px; font-weight: 500; color: #1E2633; letter-spacing: 0.3px; }
+.nav-logo span { color: #CE8D98; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-family: -apple-system, sans-serif; color: #5a5a5a; font-size: 12px; letter-spacing: 0.5px; text-decoration: none; }
+.nav-links a:hover { color: #1E2633; }
+.nav-cta { background: #CE8D98; color: #fff; font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 1px; padding: 9px 18px; border-radius: 2px; border: none; cursor: pointer; }
+.nav-cta:hover { background: #ba7d8a; }
+
+/* HERO */
+.hero { background: #F8F6F2; display: flex; align-items: center; padding: 60px 36px 56px; gap: 48px; border-bottom: 1px solid #e8e2d9; }
+.hero-text { flex: 1; }
+.hero-eyebrow { font-family: -apple-system, sans-serif; font-size: 10px; letter-spacing: 3px; color: #CE8D98; margin-bottom: 20px; text-transform: uppercase; }
+.hero-h1 { font-size: 32px; font-weight: 400; color: #1E2633; line-height: 1.3; margin-bottom: 18px; }
+.hero-h1 em { color: #CE8D98; font-style: italic; }
+.hero-sub { font-family: -apple-system, sans-serif; font-size: 14px; color: #6b6b6b; line-height: 1.8; max-width: 400px; margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { background: #CE8D98; color: #fff; font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 1.5px; padding: 12px 24px; border-radius: 2px; border: none; cursor: pointer; }
+.btn-primary:hover { background: #ba7d8a; }
+.btn-secondary { background: transparent; color: #1E2633; font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 1.5px; padding: 12px 24px; border-radius: 2px; border: 1px solid #1E2633; cursor: pointer; }
+.btn-secondary:hover { background: #f0ebe4; }
+.hero-photo { flex: 0 0 240px; display: flex; justify-content: center; }
+.hero-photo-frame { width: 220px; height: 270px; background: #f0e4e8; border-radius: 110px 110px 80px 80px; display: flex; align-items: center; justify-content: center; }
+.hero-photo-inner { width: 160px; height: 200px; background: #e0c8cc; border-radius: 80px 80px 60px 60px; }
+
+/* PILLARS */
+.pillars { display: flex; background: #1E2633; padding: 24px 32px; }
+.pillar { flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-right: 1px solid #2e3a4a; }
+.pillar:first-child { padding-left: 0; }
+.pillar:last-child { border-right: none; }
+.pillar-icon { width: 36px; height: 36px; border-radius: 50%; background: #2e3a4a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pillar-num { color: #CE8D98; font-family: -apple-system, sans-serif; font-size: 17px; font-weight: 400; line-height: 1; margin-bottom: 3px; }
+.pillar-label { color: #8a9aaa; font-family: -apple-system, sans-serif; font-size: 11px; }
+
+/* SERVICES */
+.services { background: #F8F6F2; padding: 52px 32px; }
+.sec-eyebrow { font-family: -apple-system, sans-serif; font-size: 10px; letter-spacing: 3px; color: #CE8D98; margin-bottom: 10px; text-transform: uppercase; }
+.sec-title { font-size: 24px; font-weight: 400; color: #1E2633; margin-bottom: 32px; }
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #e8e2d9; }
+.svc-card { background: #F8F6F2; padding: 28px 24px; cursor: pointer; transition: background 0.15s; }
+.svc-card:hover { background: #f0ebe4; }
+.svc-icon { width: 40px; height: 40px; border-radius: 8px; background: #fce8ec; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.svc-title { font-size: 16px; font-weight: 500; color: #1E2633; margin-bottom: 8px; }
+.svc-desc { font-family: -apple-system, sans-serif; font-size: 12px; color: #6b6b6b; line-height: 1.7; margin-bottom: 14px; }
+.svc-link { font-family: -apple-system, sans-serif; font-size: 11px; color: #CE8D98; letter-spacing: 0.5px; font-weight: 500; }
+
+/* ABOUT */
+.about { display: flex; align-items: center; gap: 48px; padding: 52px 32px; background: #f0ebe4; border-top: 1px solid #e8e2d9; border-bottom: 1px solid #e8e2d9; }
+.about-photo-frame { flex: 0 0 180px; width: 180px; height: 220px; background: #e0c8cc; border-radius: 90px 90px 60px 60px; display: flex; align-items: center; justify-content: center; }
+.about-photo-inner { width: 130px; height: 170px; background: #d0b0b4; border-radius: 65px 65px 45px 45px; }
+.about-text { flex: 1; }
+.about-quote { font-size: 19px; font-weight: 400; color: #1E2633; line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+.about-body { font-family: -apple-system, sans-serif; font-size: 13px; color: #5a5a5a; line-height: 1.8; margin-bottom: 20px; max-width: 440px; }
+.about-link { font-family: -apple-system, sans-serif; font-size: 12px; color: #CE8D98; font-weight: 500; cursor: pointer; border-bottom: 1px solid #CE8D98; padding-bottom: 1px; text-decoration: none; }
+
+/* REVIEWS */
+.reviews { background: #F8F6F2; padding: 52px 32px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.rev { background: #fff; border: 1px solid #e8e2d9; border-radius: 10px; padding: 22px; }
+.rev-open { font-size: 28px; color: #CE8D98; line-height: 1; margin-bottom: 8px; display: block; font-family: Georgia, serif; }
+.rev-quote { font-size: 13px; color: #4a4a4a; line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+.rev-author { display: flex; align-items: center; gap: 10px; }
+.rev-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.rev-name { font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 500; color: #1E2633; }
+.rev-role { font-family: -apple-system, sans-serif; font-size: 10px; color: #999; margin-top: 1px; }
+
+/* BLOG */
+.blog { background: #f0ebe4; padding: 52px 32px; border-top: 1px solid #e8e2d9; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.blog-card { background: #F8F6F2; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid #e8e2d9; transition: border-color 0.15s; }
+.blog-card:hover { border-color: #CE8D98; }
+.blog-img { height: 110px; display: flex; align-items: center; justify-content: center; }
+.blog-img-inner { width: 55%; height: 65%; border-radius: 4px; }
+.blog-body { padding: 16px; }
+.blog-tag { font-family: -apple-system, sans-serif; font-size: 9px; letter-spacing: 2px; color: #CE8D98; margin-bottom: 7px; text-transform: uppercase; }
+.blog-title { font-size: 13px; font-weight: 400; color: #1E2633; line-height: 1.5; margin-bottom: 7px; }
+.blog-excerpt { font-family: -apple-system, sans-serif; font-size: 11px; color: #777; line-height: 1.65; margin-bottom: 10px; }
+.blog-meta { font-family: -apple-system, sans-serif; font-size: 10px; color: #aaa; }
+
+/* CTA */
+.cta-strip { background: #1E2633; padding: 52px 36px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.cta-h { font-size: 26px; font-weight: 400; color: #fff; margin-bottom: 10px; }
+.cta-sub { font-family: -apple-system, sans-serif; font-size: 13px; color: #8a9aaa; line-height: 1.7; max-width: 380px; }
+.cta-btns { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
+.cta-btn-p { background: #CE8D98; color: #fff; font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 1.5px; padding: 12px 22px; border-radius: 2px; border: none; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.cta-btn-p:hover { background: #ba7d8a; }
+.cta-btn-s { background: transparent; color: #CE8D98; font-family: -apple-system, sans-serif; font-size: 11px; letter-spacing: 1.5px; padding: 12px 22px; border-radius: 2px; border: 1px solid #3a4a5a; cursor: pointer; white-space: nowrap; }
+.cta-btn-s:hover { border-color: #CE8D98; }
+
+/* FOOTER */
+.footer { background: #1E2633; padding: 40px 32px 24px; border-top: 1px solid #2e3a4a; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 32px; }
+.footer-logo { font-family: Georgia, serif; color: #fff; font-size: 16px; margin-bottom: 12px; }
+.footer-tagline { font-family: -apple-system, sans-serif; color: #6a7a8a; font-size: 11px; line-height: 1.7; max-width: 200px; }
+.footer-col-title { font-family: -apple-system, sans-serif; color: #CE8D98; font-size: 10px; letter-spacing: 2px; margin-bottom: 14px; font-weight: 600; text-transform: uppercase; }
+.footer-links { display: flex; flex-direction: column; gap: 9px; }
+.footer-links span { font-family: -apple-system, sans-serif; color: #6a7a8a; font-size: 11px; cursor: pointer; }
+.footer-links span:hover { color: #CE8D98; }
+.footer-contact { font-family: -apple-system, sans-serif; color: #6a7a8a; font-size: 11px; line-height: 2; }
+.footer-contact strong { color: #CE8D98; display: block; margin-bottom: 1px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.footer-divider { height: 1px; background: #2e3a4a; margin-bottom: 18px; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-copy { font-family: -apple-system, sans-serif; color: #3a4a5a; font-size: 10px; }
+.footer-legal { display: flex; gap: 16px; }
+.footer-legal span { font-family: -apple-system, sans-serif; color: #3a4a5a; font-size: 10px; cursor: pointer; }
+.footer-legal span:hover { color: #CE8D98; }
+
+@media (max-width: 700px) {
+  .hero { flex-direction: column; padding: 40px 20px; }
+  .hero-photo { flex: none; }
+  .pillars { flex-direction: column; gap: 16px; }
+  .pillar { border-right: none; border-bottom: 1px solid #2e3a4a; padding: 0 0 16px; }
+  .pillar:last-child { border-bottom: none; padding-bottom: 0; }
+  .services-grid, .reviews-grid, .blog-grid { grid-template-columns: 1fr; }
+  .about { flex-direction: column; padding: 40px 20px; }
+  .cta-strip { flex-direction: column; padding: 40px 20px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="b">
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-logo">T&ouml;r&ouml;k <span>Beatrix Enik&#337;</span></div>
+    <div class="nav-links">
+      <a href="#">F&#337;oldal</a>
+      <a href="#">Szolg&aacute;ltat&aacute;sok &#9662;</a>
+      <a href="#">R&oacute;lam</a>
+      <a href="#">Blog</a>
+      <a href="#">Kapcsolat</a>
+    </div>
+    <button class="nav-cta">Konzult&aacute;ci&oacute;</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Otthontanul&aacute;s szakért&#337;</div>
+      <div class="hero-h1">Otthontanul&aacute;s &mdash;<br>a gyermeked<br><em>term&eacute;szetes m&oacute;dj&aacute;n</em></div>
+      <div class="hero-sub">&Uacute;tmutat&aacute;s, m&oacute;dszertan &eacute;s k&ouml;z&ouml;ss&eacute;g sz&uuml;l&#337;knek, akik gyermek&uuml;k tanul&aacute;s&aacute;t otthon k&iacute;s&eacute;rik.</div>
+      <div class="hero-btns">
+        <button class="btn-primary">Ismerj meg</button>
+        <button class="btn-secondary">Szolg&aacute;ltat&aacute;saim</button>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="6" r="3" stroke="#CE8D98" stroke-width="1.2"/>
+          <path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#CE8D98" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pillar-num">4 gyermekes</div>
+        <div class="pillar-label">&eacute;desanya &amp; szakért&#337;</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2l1.8 3.6L14 6.5l-3 2.9.7 4.1L8 11.4l-3.7 2.1.7-4.1-3-2.9 4.2-.9L8 2z" stroke="#CE8D98" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pillar-num">10+ &eacute;v</div>
+        <div class="pillar-label">otthontanul&aacute;s tapasztalat</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5-5-2.2-5-5z" stroke="#CE8D98" stroke-width="1.2"/>
+          <path d="M6 8l1.5 1.5L10.5 6" stroke="#CE8D98" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pillar-num">T&ouml;bb sz&aacute;z</div>
+        <div class="pillar-label">t&aacute;mogatott csal&aacute;d</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="services">
+    <div class="sec-eyebrow">Szolg&aacute;ltat&aacute;sok</div>
+    <div class="sec-title">Hogyan seg&iacute;thetek?</div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 4h12M3 8h8M3 12h6" stroke="#CE8D98" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-title">Otthontanul&aacute;s m&oacute;dszertan</div>
+        <div class="svc-desc">Praktikus &uacute;tmutató az otthontanul&aacute;s bevezet&eacute;s&eacute;hez, l&eacute;p&eacute;sr&#337;l l&eacute;p&eacute;sre. Megmutatom, hogyan kezdd el term&eacute;szetesen &eacute;s magabiztosan.</div>
+        <div class="svc-link">Tov&aacute;bb &rarr;</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="3" stroke="#CE8D98" stroke-width="1.4"/><path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#CE8D98" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-title">Egy&eacute;ni konzult&aacute;ci&oacute;</div>
+        <div class="svc-desc">Szem&eacute;lyre szabott t&aacute;mogat&aacute;s a kezdetekt&#337;l, a te csal&aacute;dodra szabva. Minden k&eacute;rd&eacute;sedre v&aacute;laszt kapsz, egyedül nem maradsz.</div>
+        <div class="svc-link">Tov&aacute;bb &rarr;</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="5" height="5" rx="1" stroke="#CE8D98" stroke-width="1.4"/><rect x="10" y="3" width="5" height="5" rx="1" stroke="#CE8D98" stroke-width="1.4"/><rect x="3" y="10" width="5" height="5" rx="1" stroke="#CE8D98" stroke-width="1.4"/><rect x="10" y="10" width="5" height="5" rx="1" stroke="#CE8D98" stroke-width="1.4"/></svg>
+        </div>
+        <div class="svc-title">Tanul&aacute;st&aacute;mogat&oacute; programok</div>
+        <div class="svc-desc">Konkr&eacute;t strukt&uacute;r&aacute;k &eacute;s tervek, amelyek megk&ouml;nny&iacute;tik a mindennapokat. Tartalom, ritmus &eacute;s m&oacute;dszer &mdash; egy csomagban.</div>
+        <div class="svc-link">Tov&aacute;bb &rarr;</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="9" r="3" stroke="#CE8D98" stroke-width="1.4"/><circle cx="13" cy="6" r="2.5" stroke="#CE8D98" stroke-width="1.4"/><path d="M9 12c.6-1 1.8-1.7 3-1.5" stroke="#CE8D98" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="svc-title">K&ouml;z&ouml;ss&eacute;g &amp; mentoring</div>
+        <div class="svc-desc">Csatlakozz tapasztalt otthontanul&oacute; sz&uuml;l&#337;k inspir&aacute;l&oacute; k&ouml;z&ouml;ss&eacute;g&eacute;hez. Nem leszel egyedül ezen az &uacute;ton.</div>
+        <div class="svc-link">Tov&aacute;bb &rarr;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <div class="about-photo-frame">
+      <div class="about-photo-inner"></div>
+    </div>
+    <div class="about-text">
+      <div class="about-quote">&bdquo;Hiszem, hogy minden gyermeknek joga van a saj&aacute;t term&eacute;szetes &uuml;tem&eacute;ben tanulni &eacute;s kibontakozni.&ldquo;</div>
+      <div class="about-body">T&ouml;r&ouml;k Beatrix Enik&#337; vagyok &mdash; boldog 4 gyermekes &eacute;desanya, feles&eacute;g &eacute;s az otthontanul&aacute;s elk&ouml;telezett szakért&#337;je. T&ouml;bb mint 10 &eacute;ve k&iacute;s&eacute;rem &eacute;s t&aacute;mogatom a hozz&aacute;m fordul&oacute; csal&aacute;dokat az otthontanul&aacute;s &uacute;tj&aacute;n.</div>
+      <a class="about-link" href="#">Olvass t&ouml;bbet r&oacute;lam &rarr;</a>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews">
+    <div class="sec-eyebrow">Visszajelz&eacute;sek</div>
+    <div class="sec-title">Mit mondanak a sz&uuml;l&#337;k</div>
+    <div class="reviews-grid">
+      <div class="rev">
+        <span class="rev-open">&bdquo;</span>
+        <div class="rev-quote">Beatrix seg&iacute;ts&eacute;g&eacute;vel v&eacute;gre mertem belevágni az otthontanul&aacute;sba. Nem &eacute;rzem m&aacute;r egyedül magam ezen az &uacute;ton.</div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#fce8ec; color:#CE8D98;">NA</div>
+          <div>
+            <div class="rev-name">Nagy Anik&oacute;</div>
+            <div class="rev-role">v&aacute;llalkoz&oacute;, &eacute;desanya</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev">
+        <span class="rev-open">&bdquo;</span>
+        <div class="rev-quote">Rengeteg k&eacute;rd&eacute;sem volt, &eacute;s mindenre kaptam v&aacute;laszt. K&ouml;sz&ouml;n&ouml;m a hasznos anyagot &eacute;s a szem&eacute;lyes t&ouml;r&#337;d&eacute;st!</div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#f0ebe4; color:#8b6f5e;">SzGy</div>
+          <div>
+            <div class="rev-name">Szab&oacute; Gy&ouml;ngyvér</div>
+            <div class="rev-role">elk&ouml;telezett &eacute;desanya</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev">
+        <span class="rev-open">&bdquo;</span>
+        <div class="rev-quote">T&ouml;bb &eacute;ven &aacute;t seg&iacute;tette a csal&aacute;dunkat. Nagy odaad&aacute;ssal, t&uuml;relemmel, megb&iacute;zhat&oacute;an. A gyerekek im&aacute;dt&aacute;k.</div>
+        <div class="rev-author">
+          <div class="rev-avatar" style="background:#e8eaf5; color:#3a4a8a;">CV</div>
+          <div>
+            <div class="rev-name">Collinge Vir&aacute;g</div>
+            <div class="rev-role">3 gyermekes &eacute;desanya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <div class="blog">
+    <div class="sec-eyebrow">Tud&aacute;st&aacute;r</div>
+    <div class="sec-title">A blogb&oacute;l</div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background:#fce8ec;">
+          <div class="blog-img-inner" style="background:#f0c8d0;"></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">Kezd&#337;knek</div>
+          <div class="blog-title">Hogyan kezdj el otthon tan&iacute;tani? 5 l&eacute;p&eacute;s az indul&aacute;shoz</div>
+          <div class="blog-excerpt">Sok sz&uuml;l&#337; &eacute;rzi, hogy szeretn&eacute; otthon tartani a gyermek&eacute;t, de nem tudja, hogyan kezdje el. Mutatom a legfontosabb l&eacute;p&eacute;seket.</div>
+          <div class="blog-meta">2026. febru&aacute;r 20. &middot; 5 perc olvas&aacute;s</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:#f0ebe4;">
+          <div class="blog-img-inner" style="background:#d4c4b4;"></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">M&oacute;dszertan</div>
+          <div class="blog-title">Mi&eacute;rt tanul jobban a gyermek otthon, mint iskol&aacute;ban?</div>
+          <div class="blog-excerpt">A term&eacute;szetes tanul&aacute;si folyamat &eacute;s az int&eacute;zm&eacute;nyes oktat&aacute;s k&ouml;z&ouml;tti k&uuml;l&ouml;nbs&eacute;gek &mdash; amit minden sz&uuml;l&#337;nek tudnia &eacute;rdemes.</div>
+          <div class="blog-meta">2026. janu&aacute;r 14. &middot; 6 perc olvas&aacute;s</div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:#e8eaf5;">
+          <div class="blog-img-inner" style="background:#c8cce8;"></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-tag">K&ouml;z&ouml;ss&eacute;g</div>
+          <div class="blog-title">Nem vagy egyedül &mdash; &iacute;gy tal&aacute;lhatsz otthontanul&oacute; sz&uuml;l&#337;kre</div>
+          <div class="blog-excerpt">Az otthontanul&aacute;s &uacute;tja sokkal k&ouml;nnyebb, ha van melletted &aacute;ll&oacute; k&ouml;z&ouml;ss&eacute;g. Megmutatom, hol &eacute;s hogyan tal&aacute;lhatsz r&aacute;.</div>
+          <div class="blog-meta">2025. december 5. &middot; 4 perc olvas&aacute;s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div>
+      <div class="cta-h">K&eacute;szen &aacute;llsz az els&#337; l&eacute;p&eacute;sre?</div>
+      <div class="cta-sub">T&ouml;ltsd le ingyenes &uacute;tmutat&oacute;mat, vagy foglalj egy szem&eacute;lyes konzult&aacute;ci&oacute;t &mdash; &eacute;s kezdj&uuml;k el egy&uuml;tt.</div>
+    </div>
+    <div class="cta-btns">
+      <button class="cta-btn-p">Ingyenes &uacute;tmutat&oacute;</button>
+      <button class="cta-btn-s">Konzult&aacute;ci&oacute; foglal&aacute;sa</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">T&ouml;r&ouml;k Beatrix Enik&#337;</div>
+        <div class="footer-tagline">Otthontanul&aacute;s szakért&#337;, &eacute;desanya &eacute;s k&ouml;z&ouml;ss&eacute;g&eacute;p&iacute;t&#337;. Mert minden gyermek meg&eacute;rdemli a saj&aacute;t &uacute;tj&aacute;t.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Szolg&aacute;ltat&aacute;sok</div>
+        <div class="footer-links">
+          <span>M&oacute;dszertan</span>
+          <span>Konzult&aacute;ci&oacute;</span>
+          <span>Programok</span>
+          <span>K&ouml;z&ouml;ss&eacute;g</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navig&aacute;ci&oacute;</div>
+        <div class="footer-links">
+          <span>F&#337;oldal</span>
+          <span>R&oacute;lam</span>
+          <span>Blog</span>
+          <span>Kapcsolat</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">El&eacute;rhet&#337;s&eacute;g</div>
+        <div class="footer-contact">
+          <strong>Email</strong>info@beatrixenikotorok.com
+          <br><strong>K&ouml;z&ouml;ss&eacute;g</strong>Facebook &middot; Instagram &middot; YouTube
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 T&ouml;r&ouml;k Beatrix Enik&#337; &mdash; Minden jog fenntartva</div>
+      <div class="footer-legal">
+        <span>&Aacute;SZF</span>
+        <span>Adatv&eacute;delmi nyilatkozat</span>
+        <span>Impresszum</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
